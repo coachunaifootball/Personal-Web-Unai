@@ -662,7 +662,7 @@
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
             </div>
             <h3 class="font-display font-bold text-2xl text-white">Comprensión Táctica & Inteligencia Espacial</h3>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p data-i18n-html="meth1" class="text-slate-300 text-sm sm:text-base leading-relaxed">
               No busco que el jugador memorice movimientos mecánicos, sino que aprenda a <strong>interpretar los espacios, el balón y el rival</strong>. Entrenamos situaciones reales donde el futbolista debe decidir en milisegundos bajo la presión del defensor.
             </p>
             <div class="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -704,8 +704,8 @@
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
           </div>
           <h3 class="font-display font-bold text-xl text-white">Ciencia del Rendimiento (CAFYD)</h3>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            Planificación basada en cargas reales, fases sensibles del crecimiento biológico y prevención activa de lesiones mediante calentamientos dinámicos funcionales.
+          <p data-i18n-html="meth3" class="text-slate-300 text-sm leading-relaxed">
+            Planificación basada en cargas reales, fases sensibles del crecimiento biológico y <strong>prevención activa de lesiones</strong> mediante calentamientos dinámicos funcionales.
           </p>
         </div>
 
@@ -716,7 +716,7 @@
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
             </div>
             <h3 class="font-display font-bold text-2xl text-white">Adaptabilidad y Reacción en Tiempo Real</h3>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p data-i18n-html="meth4" class="text-slate-300 text-sm sm:text-base leading-relaxed">
               En el fútbol los partidos no siempre salen según el plan inicial. Mi fortaleza es <strong>detectar rápidamente dónde nos están haciendo daño o dónde está la debilidad rival</strong>, transmitiendo correcciones sencillas y directas al equipo durante la pausa o desde la banda.
             </p>
             <div class="flex flex-wrap gap-3 pt-2">
@@ -1265,6 +1265,9 @@
         'Control de cargas adaptado al crecimiento, prevención de lesiones y optimización de las capacidades coordinativas y condicionales mediante evidencia científica.': 'Growth-adapted workload monitoring, injury prevention, and optimization of coordinative and conditional capacities backed by science.',
         'Adaptabilidad y Reacción en Tiempo Real': 'Adaptability & Real-Time Reaction',
         'Lectura dinámica del partido para ajustar sistemas tácticos, variantes a balón parado y gestión emocional del banquillo bajo máxima presión.': 'Dynamic match reading to adjust tactical systems, set-piece variations, and bench emotional management under pressure.',
+        'Ajustes Tácticos en Descanso': 'Halftime Tactical Adjustments',
+        'Lectura de Partido': 'Match Reading',
+        'Gestión del Tiempo y Ritmo': 'Tempo & Game Management',
 
         // Formación
         'Cualificación': 'Qualifications',
@@ -1361,10 +1364,23 @@
             : heroBio.dataset.esHtml;
         }
 
+        const htmlDict = {
+          meth1: "I don't want players to memorize mechanical movements, but rather to learn how to <strong>read space, the ball, and the opponent</strong>. We train realistic game scenarios where players must make split-second decisions under defensive pressure.",
+          meth3: 'Training planning based on real workload monitoring, sensitive phases of biological growth, and <strong>active injury prevention</strong> through dynamic functional warm-ups.',
+          meth4: "In football, matches rarely unfold exactly according to the initial game plan. My strength lies in <strong>quickly identifying where we are being hurt or where the opponent's weakness is</strong>, delivering clear and direct adjustments to the team at halftime or from the touchline."
+        };
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-html');
+          if (!el.dataset.esHtml) el.dataset.esHtml = el.innerHTML;
+          if (htmlDict[key]) {
+            el.innerHTML = lang === 'en' ? htmlDict[key] : el.dataset.esHtml;
+          }
+        });
+
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
         let node;
         while ((node = walker.nextNode())) {
-          if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE' || node.parentElement.closest('#lang-toggle') || node.parentElement.closest('#hero-bio'))) continue;
+          if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE' || node.parentElement.closest('#lang-toggle') || node.parentElement.closest('#hero-bio') || node.parentElement.closest('[data-i18n-html]'))) continue;
           const raw = node.nodeValue;
           const trimmed = raw.trim().replace(/\s+/g, ' ');
           if (!trimmed) continue;
