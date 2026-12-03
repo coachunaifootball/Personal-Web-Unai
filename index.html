@@ -156,6 +156,9 @@
 
       <!-- Action Buttons -->
       <div class="hidden md:flex items-center gap-3">
+        <button id="lang-toggle" type="button" aria-label="Cambiar idioma" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 hover:border-slate-500 transition-all">
+          ES | EN
+        </button>
         <a href="assets/cv-unai-cerezo.pdf" download="CV-Unai-Cerezo.pdf" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 hover:border-slate-500 transition-all shadow-sm">
           <i data-lucide="download" class="w-3.5 h-3.5 text-blue-400"></i>
           Descargar CV
@@ -1049,8 +1052,8 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
       
       <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white text-xs">
-          UC
+        <div class="w-8 h-8 rounded-lg overflow-hidden border border-neutral-700 flex-shrink-0">
+          <img src="assets/img/avatar-unai.jpg" alt="Unai Cerezo" class="w-full h-full object-cover" style="object-position: center 20%;">
         </div>
         <div>
           <span class="font-display font-bold text-white text-sm">Unai Cerezo</span>
@@ -1068,7 +1071,6 @@
 
       <div class="text-center md:text-right text-slate-400">
         <p>© <span id="current-year">2026</span> Unai Cerezo. Todos los derechos reservados.</p>
-        <p class="text-[10px] mt-0.5 text-slate-400">Optimizado para despliegue en <span class="text-blue-400 font-semibold">Netlify</span>.</p>
       </div>
 
     </div>
@@ -1130,6 +1132,50 @@
           if (submitBtn) submitBtn.disabled = false;
           if (submitText) submitText.textContent = 'Enviar Mensaje';
         }
+      });
+    })();
+  </script>
+  <!-- ES / EN Language Switch -->
+  <script>
+    (function () {
+      const toggle = document.getElementById('lang-toggle');
+      if (!toggle) return;
+
+      const pairs = [
+        ['nav a[href="#inicio"]', 'Inicio', 'Home'],
+        ['nav a[href="#sobre-mi"]', 'Sobre Mí', 'About Me'],
+        ['nav a[href="#trayectoria"]', 'Trayectoria', 'Career'],
+        ['nav a[href="#metodologia"]', 'Metodología', 'Methodology'],
+        ['nav a[href="#formacion"]', 'Formación', 'Education'],
+        ['nav a[href="#contacto"]', 'Contacto', 'Contact'],
+        ['a[href="#contacto"].bg-blue-600', 'Contactar', 'Contact'],
+        ['.filter-btn[data-filter="all"]', 'Todos', 'All'],
+        ['.filter-btn[data-filter="competicion"]', 'Competición', 'Competition'],
+        ['.filter-btn[data-filter="formativo"]', 'Fútbol Base', 'Youth Football'],
+        ['.filter-btn[data-filter="inclusivo"]', 'Fútbol Inclusivo', 'Inclusive Football'],
+        ['.filter-btn[data-filter="ocio"]', 'Monitores & Ocio', 'Camps & Leisure'],
+        ['#submit-text', 'Enviar Mensaje', 'Send Message']
+      ];
+
+      function applyLang(lang) {
+        document.documentElement.lang = lang;
+        localStorage.setItem('unai_lang', lang);
+        toggle.textContent = lang === 'en' ? 'EN | ES' : 'ES | EN';
+        pairs.forEach(([selector, esText, enText]) => {
+          document.querySelectorAll(selector).forEach((el) => {
+            if (el.children.length === 0) {
+              el.textContent = lang === 'en' ? enText : esText;
+            }
+          });
+        });
+      }
+
+      const saved = localStorage.getItem('unai_lang');
+      if (saved === 'en') applyLang('en');
+
+      toggle.addEventListener('click', () => {
+        const next = document.documentElement.lang === 'en' ? 'es' : 'en';
+        applyLang(next);
       });
     })();
   </script>
