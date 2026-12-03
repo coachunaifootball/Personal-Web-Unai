@@ -1141,62 +1141,241 @@
       const toggle = document.getElementById('lang-toggle');
       if (!toggle) return;
 
-      const textPairs = [
-        ['nav a[href="#inicio"]', 'Inicio', 'Home'],
-        ['nav a[href="#sobre-mi"]', 'Sobre Mí', 'About Me'],
-        ['nav a[href="#trayectoria"]', 'Trayectoria', 'Career'],
-        ['nav a[href="#metodologia"]', 'Metodología', 'Methodology'],
-        ['nav a[href="#formacion"]', 'Formación', 'Education'],
-        ['nav a[href="#contacto"]', 'Contacto', 'Contact'],
-        ['a[href="#contacto"].bg-blue-600', 'Contactar', 'Contact'],
-        ['a[href="assets/cv-unai-cerezo.pdf"]', 'Descargar CV', 'Download CV'],
-        ['aside[aria-label="Disponibilidad actual"] span:first-child', 'Disponible para proyectos deportivos, clubes y coordinación formativa en Madrid', 'Available for football projects, clubs & youth coordination in Madrid'],
-        ['#inicio h1', 'Unai Cerezo — Pasión por el fútbol, rigor en la ciencia del deporte.', 'Unai Cerezo — Passion for football, rigor in sports science.'],
-        ['#inicio a[href="#trayectoria"]', 'Explorar Trayectoria', 'Explore Career'],
-        ['#sobre-mi h2', 'Quién soy: Pasión, constancia y vocación formativa', 'Who I am: Passion, consistency & coaching vocation'],
-        ['#trayectoria h2', 'Trayectoria Deportiva & Formativa', 'Coaching & Sports Career'],
-        ['.filter-btn[data-filter="all"]', 'Todos', 'All'],
-        ['.filter-btn[data-filter="competicion"]', 'Competición', 'Competition'],
-        ['.filter-btn[data-filter="formativo"]', 'Fútbol Base', 'Youth Football'],
-        ['.filter-btn[data-filter="inclusivo"]', 'Fútbol Inclusivo', 'Inclusive Football'],
-        ['.filter-btn[data-filter="ocio"]', 'Monitores & Ocio', 'Camps & Leisure'],
-        ['#metodologia h2', 'Metodología: El jugador en el centro del juego', 'Methodology: The player at the center of the game'],
-        ['#formacion h2', 'Datos Académicos & Certificaciones', 'Academic Background & Certifications'],
-        ['#proyecto-tecnologico h2', 'RPE App — Control de Cargas en Fútbol', 'RPE App — Workload Monitoring in Football'],
-        ['#proyecto-tecnologico a[href="https://therpeapp.com/"] span', 'Web Oficial', 'Official Website'],
-        ['#contacto h2', '¿Interesado en incorporar a Unai a tu cuerpo técnico o proyecto?', 'Interested in adding Unai to your coaching staff or project?'],
-        ['#contacto h3', 'Enviar Mensaje Directo', 'Send Direct Message'],
-        ['label[for="name"]', 'Nombre o Club *', 'Name or Club *'],
-        ['label[for="email"]', 'Email de Contacto *', 'Contact Email *'],
-        ['label[for="phone"]', 'Teléfono (opcional)', 'Phone (optional)'],
-        ['label[for="subject"]', 'Motivo / Categoría', 'Subject / Category'],
-        ['label[for="message"]', 'Mensaje *', 'Message *'],
-        ['#submit-text', 'Enviar Mensaje', 'Send Message']
-      ];
+      const dict = {
+        // Top bar & Navbar
+        'Disponible para proyectos deportivos, clubes y coordinación formativa en Madrid': 'Available for football projects, clubs & youth coordination in Madrid',
+        'Madrid, España': 'Madrid, Spain',
+        'Entrenador de Fútbol y CAFYD': 'Football Coach & Sports Science',
+        'Inicio': 'Home',
+        'Sobre Mí': 'About Me',
+        'Trayectoria': 'Career',
+        'Metodología': 'Methodology',
+        'Formación': 'Education',
+        'Contacto': 'Contact',
+        'Descargar CV': 'Download CV',
+        'Contactar': 'Contact',
 
-      function setLeafText(el, text) {
-        for (const node of el.childNodes) {
-          if (node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0) {
-            node.textContent = text;
-            return;
-          }
+        // Hero & Profile Card
+        'Entrenador de Fútbol Oficial UEFA C & Nivel 1 Sala': 'Official UEFA C & Level 1 Futsal Coach',
+        'Unai Cerezo —': 'Unai Cerezo —',
+        'Pasión por el fútbol, rigor en la ciencia del deporte.': 'Passion for football, rigor in sports science.',
+        'Explorar Trayectoria': 'Explore Career',
+        'Perfil de LinkedIn': 'LinkedIn Profile',
+        'Inglés Alto / Castellano Nativo': 'Fluent English / Native Spanish',
+        'Carnet de Conducir & Disponibilidad Total': 'Driving License & Full Availability',
+        'Activo': 'Active',
+        'Estudiante CAFYD & Entrenador': 'Sports Science Student & Coach',
+        'Equipos / Etapas': 'Teams / Stages',
+        'Licencia Oficial': 'Official License',
+        'Grado Universitario': "Bachelor's Degree",
+        'Bilingüe': 'Bilingual',
+        'ES Nativo / EN Alto': 'Native ES / Fluent EN',
+        'Copiar': 'Copy',
+
+        // Key Metrics
+        'Años de experiencia combinada': 'Years of combined experience',
+        'Chupetines, Benjamines, Alevines, Cadetes y Senior': 'U6, U10, U12, U16 & Senior',
+        'Licencia de Entrenador': 'Coaching License',
+        '+ Título Nivel 1 Fútbol Sala': '+ Level 1 Futsal License',
+        'Ciencias de la Actividad Física y del Deporte': "Bachelor's in Physical Activity & Sport Sciences",
+        'Compromiso y Adaptabilidad': 'Commitment & Adaptability',
+        'Resolución de situaciones bajo presión': 'Decision-making under pressure',
+
+        // Sobre Mí
+        'Identidad & Valores': 'Identity & Values',
+        'Quién soy: Pasión, constancia y vocación formativa': 'Who I am: Passion, consistency & coaching vocation',
+        'Liderazgo & Gestión de Equipos': 'Leadership & Team Management',
+        'Capacidad demostrada para dirigir grupos heterogéneos desde edades tempranas hasta categoría senior, manteniendo la cohesión, el respeto y la motivación.': 'Proven ability to lead diverse groups from early ages to senior level, maintaining cohesion, respect, and motivation.',
+        'Resolución Bajo Presión': 'Decision-Making Under Pressure',
+        'Afrontamiento sereno y eficaz de situaciones competitivas exigentes, toma de decisiones rápidas en partido y mediación activa en conflictos.': 'Calm and effective handling of demanding competitive situations, quick in-game decisions, and active conflict mediation.',
+        'Rigor Científico (CAFYD)': 'Scientific Rigor (Sports Science)',
+        'Integración constante de los conocimientos fisiológicos, biomecánicos y pedagógicos del grado universitario en la planificación semanal de entrenamientos.': 'Continuous integration of physiological, biomechanical, and pedagogical university knowledge into weekly training plans.',
+
+        // Trayectoria
+        'Experiencia en Campo': 'Field Experience',
+        'Trayectoria Deportiva & Formativa': 'Coaching & Sports Career',
+        'Desde la iniciación deportiva en chupetines hasta la dirección táctica en categorías senior y cadetes.': 'From early-stage youth initiation to tactical management in senior and U16 categories.',
+        'Todos': 'All',
+        'Competición': 'Competition',
+        'Fútbol Base': 'Youth Football',
+        'Fútbol Inclusivo': 'Inclusive Football',
+        'Monitores & Ocio': 'Instructors & Leisure',
+
+        // Cards
+        'Entrenador Categoría Cadete': 'U16 Head Coach',
+        'Dirección deportiva en etapa cadete. Trabajo enfocado en conceptos tácticos colectivos, transición ofensiva/defensiva y preparación física adaptada a la fase de crecimiento en fútbol 11.': 'Sports management at U16 level. Focused on collective tactical concepts, offensive/defensive transitions, and physical conditioning adapted to 11-a-side growth stages.',
+        'Fútbol 11': '11-a-side Football',
+        'Etapa Cadete': 'U16 Stage',
+        'Competición Federada': 'Federated Competition',
+
+        'Segundo Entrenador / Cuerpo Técnico (Prácticas) – Fútbol Sala': 'Assistant Coach / Technical Staff (Internship) – Futsal',
+        'Colaboración activa en el cuerpo técnico de un equipo senior adulto de fútbol sala para personas con discapacidad intelectual. Aportación de experiencia previa específica en fútbol sala mediante el diseño y dirección de sesiones lúdicas y ejercicios adaptados, priorizando la integración social, la participación y el disfrute del grupo por encima del rendimiento competitivo.': 'Active collaboration in the coaching staff of an adult senior futsal team for players with intellectual disabilities. Contributing futsal-specific experience through adapted, engaging sessions prioritizing social inclusion, participation, and enjoyment.',
+        'Fútbol Sala Inclusivo': 'Inclusive Futsal',
+        'Integración Social': 'Social Inclusion',
+        'Dinamización de Grupos': 'Group Facilitation',
+
+        'Primer Entrenador Categorías Benjamín y Alevín – Fútbol Sala': 'Head Coach U10 & U12 – Futsal',
+        'Dirección técnica integral y gestión autónoma de dos equipos en competición escolar. Planificación de sesiones enfocadas en el desarrollo de fundamentos técnico-tácticos individuales y colectivos, lateralidad y visión de juego, promoviendo el juego limpio y un espíritu competitivo positivo.': 'Full technical direction and autonomous management of two school-league teams. Session planning focused on individual/collective technical-tactical fundamentals, laterality, game vision, fair play, and positive competitiveness.',
+        'Fútbol Sala': 'Futsal',
+        'Benjamín y Alevín': 'U10 & U12',
+        'Dirección de Equipo': 'Team Management',
+
+        'Primer Entrenador Categoría Benjamín Federado – Fútbol Sala': 'Head Coach Federated U10 – Futsal',
+        'Dirección técnica de equipo federado y coordinación de cuerpo técnico. Aplicación de metodología lúdico-formativa centrada en el aprendizaje progresivo, toma de decisiones rápidas, pase y control orientado, culminando con la convocatoria de un jugador para la Selección Madrileña.': 'Technical direction of a federated team and coaching staff coordination. Playful-formative methodology focused on progressive learning, quick decision-making, passing, and oriented control, culminating in a player call-up to the Madrid Regional Team.',
+        'Fútbol Sala Federado': 'Federated Futsal',
+        'Benjamín': 'U10',
+        'Desarrollo de Talento': 'Talent Development',
+
+        'Primer Entrenador Categoría Prebenjamín – Fútbol Sala': 'Head Coach U8 – Futsal',
+        'Dirección técnica integral y gestión autónoma del grupo en etapa de iniciación al fútbol sala. Planificación orientada a la psicomotricidad, coordinación óculo-pédica y conceptos básicos del juego, logrando una notable progresión colectiva y fomentando el compañerismo y el respeto deportivo.': 'Full technical direction and autonomous group management in early futsal initiation. Planning focused on psychomotor skills, foot-eye coordination, and basic game concepts, achieving strong collective progression and sportsmanship.',
+        'Prebenjamín': 'U8',
+        'Iniciación y Psicomotricidad': 'Initiation & Psychomotor Skills',
+
+        'Entrenador Categoría Chupetín – Fútbol Sala': 'Head Coach U6 – Futsal',
+        'Primer contacto de niños y niñas (3-5 años) con la práctica deportiva a través de una metodología lúdica de iniciación al fútbol sala. Creación de un entorno seguro, dinámico y estimulante enfocado en el desarrollo motriz básico, el juego colectivo y el disfrute de la actividad física.': 'First contact of boys and girls (ages 3–5) with sport through a playful futsal initiation methodology. Creating a safe, dynamic, and stimulating environment focused on basic motor development, teamwork, and enjoyment.',
+        'Chupetín (3-5 años)': 'U6 (Ages 3–5)',
+        'Estimulación Motora': 'Motor Stimulation',
+
+        'Monitor de Actividades Culturales & Campamentos de Verano': 'Cultural Activities & Summer Camp Instructor',
+        'Dinamización sociocultural y liderazgo de grupos juveniles': 'Sociocultural facilitation & youth group leadership',
+        'Coordinación y supervisión de actividades lúdico-deportivas, talleres educativos y resolución activa de conflictos entre participantes. Gestión de convivencias de verano fomentando valores de empatía, inclusión y trabajo en equipo.': 'Coordination and supervision of recreational-sports activities, educational workshops, and active conflict resolution. Managing summer camps promoting empathy, inclusion, and teamwork.',
+        'Liderazgo de Grupos': 'Group Leadership',
+        'Resolución de Conflictos': 'Conflict Resolution',
+        'Ocio Saludable': 'Healthy Leisure',
+
+        // Metodología
+        'Filosofía de Entrenamiento': 'Coaching Philosophy',
+        'Metodología: El jugador en el centro del juego': 'Methodology: The player at the center of the game',
+        'Comprensión Táctica & Inteligencia Espacial': 'Tactical Understanding & Spatial Intelligence',
+        'Entrenamientos basados en situaciones reales de juego. El futbolista aprende a leer espacios, tiempos y ventajas numéricas sin depender de automatismos rígidos.': 'Training based on real match situations. Players learn to read spaces, timing, and numerical advantages without rigid automatisms.',
+        'Inteligencia Emocional & Vestuario': 'Emotional Intelligence & Dressing Room',
+        'Comunicación asertiva adaptada a la edad madurativa. Construcción de un entorno seguro donde el error se entiende como herramienta de aprendizaje.': 'Assertive communication adapted to maturity stage. Building a safe environment where mistakes are used as learning tools.',
+        'Ciencia del Rendimiento (CAFYD)': 'Performance Science (Sports Science)',
+        'Control de cargas adaptado al crecimiento, prevención de lesiones y optimización de las capacidades coordinativas y condicionales mediante evidencia científica.': 'Growth-adapted workload monitoring, injury prevention, and optimization of coordinative and conditional capacities backed by science.',
+        'Adaptabilidad y Reacción en Tiempo Real': 'Adaptability & Real-Time Reaction',
+        'Lectura dinámica del partido para ajustar sistemas tácticos, variantes a balón parado y gestión emocional del banquillo bajo máxima presión.': 'Dynamic match reading to adjust tactical systems, set-piece variations, and bench emotional management under pressure.',
+
+        // Formación
+        'Cualificación': 'Qualifications',
+        'Datos Académicos & Certificaciones': 'Academic Background & Certifications',
+        'Formación Universitaria y Escolar': 'University & School Education',
+        '2024 - Actual': '2024 - Present',
+        'Grado en Ciencias de la Actividad Física y del Deporte (CAFYD)': "Bachelor's Degree in Physical Activity & Sport Sciences (CAFYD)",
+        'Universidad Francisco de Vitoria (UFV) • Madrid': 'Francisco de Vitoria University (UFV) • Madrid',
+        'Formación académica superior orientada al rendimiento deportivo, fisiología del ejercicio, pedagogía de la actividad física y gestión deportiva.': 'Higher academic training focused on sports performance, exercise physiology, physical activity pedagogy, and sports management.',
+        'Ciencias de la Actividad Física y el Deporte': 'Physical Activity & Sport Sciences',
+        'Universidad de Deusto': 'University of Deusto',
+        'Estancia académica / continuidad formativa en ciencias del deporte para ampliar perspectiva metodológica y análisis táctico.': 'Academic exchange / continued studies in sports science to broaden methodological perspective and tactical analysis.',
+        'Bachillerato de Ciencias Sociales': 'Social Sciences Baccalaureate',
+        'Educación Secundaria Obligatoria previa en IES Fortuny (2018 - 2022).': 'Previous Compulsory Secondary Education at IES Fortuny (2018 - 2022).',
+        'Titulaciones Técnicas & Competencias': 'Technical Licenses & Skills',
+        'Certificación Federativa': 'Federation Certification',
+        'Entrenador de Fútbol Oficial UEFA C': 'Official UEFA C Football Coach',
+        'Título Nivel 1 Fútbol Sala': 'Level 1 Futsal Coaching License',
+        'Habilitación federativa oficial para la dirección técnica de fútbol base, diseño de sesiones tácticas y desarrollo integral del futbolista.': 'Official federation qualification for youth football coaching, tactical session design, and holistic player development.',
+        '2026 • Formación Complementaria': '2026 • Additional Training',
+        'Curso de Iniciación – Athletic Club': 'Initiation Course – Athletic Club',
+        'Idiomas': 'Languages',
+        'Castellano': 'Spanish',
+        'Nativo': 'Native',
+        'Inglés': 'English',
+        'Nivel Alto': 'Fluent / High Level',
+        'Habilidades Destacadas': 'Key Skills',
+        'Comunicación Asertiva': 'Assertive Communication',
+        'Agilidad con Resultados': 'Result-Oriented Agility',
+        'Iniciativa': 'Initiative',
+        'Empatía y Comprensión': 'Empathy & Understanding',
+        'Trabajo en Equipo': 'Teamwork',
+        'Gestión de Presión': 'Pressure Management',
+
+        // RPE App
+        'PROYECTO TECNOLÓGICO • CO-CREADOR': 'TECH PROJECT • CO-CREATOR',
+        'En revisión en App Store': 'Under Review on App Store',
+        'RPE App — Control de Cargas en Fútbol': 'RPE App — Workload Monitoring in Football',
+        'Aplicación móvil co-desarrollada para facilitar a cuerpos técnicos y preparadores físicos la monitorización de la percepción subjetiva del esfuerzo (RPE) y la gestión de la carga interna de entrenamiento, ayudando a optimizar el rendimiento y prevenir lesiones.': 'Mobile app co-developed to help coaching staffs and fitness coaches monitor Rate of Perceived Exertion (RPE) and manage internal training load, optimizing performance and preventing injuries.',
+        'Control de Cargas': 'Workload Monitoring',
+        'Fisiología y Rendimiento': 'Physiology & Performance',
+        'Tech Deportiva': 'Sports Tech',
+        'Web Oficial': 'Official Website',
+
+        // Contacto & Footer
+        'Hablemos': "Let's Talk",
+        '¿Interesado en incorporar a Unai a tu cuerpo técnico o proyecto?': 'Interested in adding Unai to your coaching staff or project?',
+        'Estoy abierto a propuestas de clubes de fútbol base, academias formativas, categorías federadas y proyectos relacionados con las ciencias de la actividad física.': 'Open to proposals from youth football clubs, academies, federated categories, and sports science projects.',
+        'Correo Electrónico': 'Email',
+        'Red Profesional': 'Professional Network',
+        'Instagram Deportivo': 'Coaching Instagram',
+        'Ubicación': 'Location',
+        'Enviar Mensaje Directo': 'Send Direct Message',
+        'El mensaje llegará directamente a mi bandeja de entrada.': 'Your message will arrive directly in my inbox.',
+        'Nombre o Club *': 'Name or Club *',
+        'Email de Contacto *': 'Contact Email *',
+        'Teléfono (opcional)': 'Phone (optional)',
+        'Motivo / Categoría': 'Subject / Category',
+        'Propuesta como Entrenador': 'Coaching Proposal',
+        'Coordinación / Fútbol Base': 'Coordination / Youth Football',
+        'Monitor de Actividades / Campamento': 'Activities / Camp Instructor',
+        'Otra consulta': 'Other Inquiry',
+        'Mensaje *': 'Message *',
+        'Enviar Mensaje': 'Send Message',
+        'Enviando...': 'Sending...',
+        'Envío directo y seguro a mi bandeja de entrada.': 'Direct and secure delivery to my inbox.',
+        'Entrenador UEFA C & Estudiante CAFYD': 'UEFA C Coach & Sports Science Student'
+      };
+
+      const placeholderDict = {
+        'Tu nombre o entidad deportiva': 'Your name or sports club',
+        'correo@ejemplo.com': 'email@example.com',
+        'Detalla tu propuesta o consulta...': 'Share details about your proposal or inquiry...'
+      };
+
+      function updateToggleUI(lang) {
+        if (lang === 'en') {
+          toggle.innerHTML = '<span class="text-neutral-500">ES</span> <span class="text-neutral-600">|</span> <span class="text-white font-bold">EN</span>';
+        } else {
+          toggle.innerHTML = '<span class="text-white font-bold">ES</span> <span class="text-neutral-600">|</span> <span class="text-neutral-500">EN</span>';
         }
-        if (el.children.length === 0) el.textContent = text;
       }
 
       function applyLang(lang) {
         document.documentElement.lang = lang;
         localStorage.setItem('unai_lang', lang);
-        toggle.textContent = lang === 'en' ? 'EN | ES' : 'ES | EN';
-        textPairs.forEach(([selector, esText, enText]) => {
-          document.querySelectorAll(selector).forEach((el) => {
-            setLeafText(el, lang === 'en' ? enText : esText);
-          });
+        updateToggleUI(lang);
+
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE' || node.parentElement.closest('#lang-toggle'))) continue;
+          const raw = node.nodeValue;
+          const trimmed = raw.trim();
+          if (!trimmed) continue;
+
+          if (!node._esText) {
+            if (dict[trimmed]) {
+              node._esText = trimmed;
+            }
+          }
+          if (node._esText) {
+            const target = lang === 'en' ? dict[node._esText] : node._esText;
+            if (target) {
+              node.nodeValue = raw.replace(trimmed, target);
+            }
+          }
+        }
+
+        document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
+          if (!el.dataset.esPlaceholder) {
+            el.dataset.esPlaceholder = el.getAttribute('placeholder');
+          }
+          const esPh = el.dataset.esPlaceholder;
+          if (placeholderDict[esPh]) {
+            el.setAttribute('placeholder', lang === 'en' ? placeholderDict[esPh] : esPh);
+          }
         });
       }
 
-      const saved = localStorage.getItem('unai_lang');
-      if (saved === 'en') applyLang('en');
+      const saved = localStorage.getItem('unai_lang') || 'es';
+      applyLang(saved);
 
       toggle.addEventListener('click', () => {
         const next = document.documentElement.lang === 'en' ? 'es' : 'en';
