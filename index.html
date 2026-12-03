@@ -222,7 +222,7 @@
           </h1>
 
           <!-- Subtitle / Bio -->
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+          <p id="hero-bio" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
             Estudiante de <strong class="text-white">Ciencias de la Actividad Física y del Deporte (CAFYD)</strong> y entrenador con experiencia en fútbol formativo y de competición. Combino el análisis táctico, la pedagogía deportiva y la gestión de grupos bajo presión para desarrollar el máximo potencial de cada jugador y equipo.
           </p>
 
@@ -1342,12 +1342,20 @@
         localStorage.setItem('unai_lang', lang);
         updateToggleUI(lang);
 
+        const heroBio = document.getElementById('hero-bio');
+        if (heroBio) {
+          if (!heroBio.dataset.esHtml) heroBio.dataset.esHtml = heroBio.innerHTML;
+          heroBio.innerHTML = lang === 'en'
+            ? '<strong class="text-white">Physical Activity and Sport Sciences (CAFYD)</strong> undergraduate and football coach with experience in both youth development and competitive teams. I combine tactical analysis, sports pedagogy, and group management under pressure to unlock the full potential of every player and team.'
+            : heroBio.dataset.esHtml;
+        }
+
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
         let node;
         while ((node = walker.nextNode())) {
-          if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE' || node.parentElement.closest('#lang-toggle'))) continue;
+          if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE' || node.parentElement.closest('#lang-toggle') || node.parentElement.closest('#hero-bio'))) continue;
           const raw = node.nodeValue;
-          const trimmed = raw.trim();
+          const trimmed = raw.trim().replace(/\s+/g, ' ');
           if (!trimmed) continue;
 
           if (!node._esText) {
