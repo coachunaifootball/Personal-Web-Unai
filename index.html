@@ -11,6 +11,12 @@
   <meta property="og:title" content="Unai Cerezo | Entrenador de Fútbol UEFA C & CAFYD">
   <meta property="og:description" content="Portfolio deportivo y profesional de Unai Cerezo. Metodología, trayectoria en fútbol formativo y de competición, y formación académica.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://coachunaifootball.github.io/Personal-Web-Unai/">
+  <meta property="og:image" content="https://coachunaifootball.github.io/Personal-Web-Unai/assets/img/avatar-unai.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unai Cerezo | Entrenador de Fútbol UEFA C & CAFYD">
+  <meta name="twitter:description" content="Portfolio deportivo y profesional de Unai Cerezo. Metodología, trayectoria en fútbol formativo y de competición, y formación académica.">
+  <meta name="twitter:image" content="https://coachunaifootball.github.io/Personal-Web-Unai/assets/img/avatar-unai.jpg">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1428,6 +1434,60 @@
         const next = document.documentElement.lang === 'en' ? 'es' : 'en';
         applyLang(next);
       });
+    })();
+
+    // Scrollspy (Active Navigation Highlight) & Subtle Scroll-Reveal Animations
+    (function () {
+      const navLinks = document.querySelectorAll('header nav a[href^="#"]');
+      const sections = document.querySelectorAll('section[id]');
+
+      if (sections.length && navLinks.length) {
+        const setActiveLink = (id) => {
+          navLinks.forEach((link) => {
+            const isMatch = link.getAttribute('href') === '#' + id;
+            link.classList.toggle('text-blue-400', isMatch);
+            link.classList.toggle('font-semibold', isMatch);
+          });
+        };
+
+        const spyObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActiveLink(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+        );
+
+        sections.forEach((sec) => spyObserver.observe(sec));
+      }
+
+      // Subtle Scroll-Reveal for cards & panels
+      const revealTargets = document.querySelectorAll('.glass-panel, .experience-card');
+      if (revealTargets.length && 'IntersectionObserver' in window) {
+        revealTargets.forEach((el) => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(14px)';
+          el.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
+        });
+
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        );
+
+        revealTargets.forEach((el) => revealObserver.observe(el));
+      }
     })();
   </script>
 </body>
