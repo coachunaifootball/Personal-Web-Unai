@@ -1141,7 +1141,7 @@
       const toggle = document.getElementById('lang-toggle');
       if (!toggle) return;
 
-      const pairs = [
+      const textPairs = [
         ['nav a[href="#inicio"]', 'Inicio', 'Home'],
         ['nav a[href="#sobre-mi"]', 'Sobre Mí', 'About Me'],
         ['nav a[href="#trayectoria"]', 'Trayectoria', 'Career'],
@@ -1149,23 +1149,48 @@
         ['nav a[href="#formacion"]', 'Formación', 'Education'],
         ['nav a[href="#contacto"]', 'Contacto', 'Contact'],
         ['a[href="#contacto"].bg-blue-600', 'Contactar', 'Contact'],
+        ['a[href="assets/cv-unai-cerezo.pdf"]', 'Descargar CV', 'Download CV'],
+        ['aside[aria-label="Disponibilidad actual"] span:first-child', 'Disponible para proyectos deportivos, clubes y coordinación formativa en Madrid', 'Available for football projects, clubs & youth coordination in Madrid'],
+        ['#inicio h1', 'Unai Cerezo — Pasión por el fútbol, rigor en la ciencia del deporte.', 'Unai Cerezo — Passion for football, rigor in sports science.'],
+        ['#inicio a[href="#trayectoria"]', 'Explorar Trayectoria', 'Explore Career'],
+        ['#sobre-mi h2', 'Quién soy: Pasión, constancia y vocación formativa', 'Who I am: Passion, consistency & coaching vocation'],
+        ['#trayectoria h2', 'Trayectoria Deportiva & Formativa', 'Coaching & Sports Career'],
         ['.filter-btn[data-filter="all"]', 'Todos', 'All'],
         ['.filter-btn[data-filter="competicion"]', 'Competición', 'Competition'],
         ['.filter-btn[data-filter="formativo"]', 'Fútbol Base', 'Youth Football'],
         ['.filter-btn[data-filter="inclusivo"]', 'Fútbol Inclusivo', 'Inclusive Football'],
         ['.filter-btn[data-filter="ocio"]', 'Monitores & Ocio', 'Camps & Leisure'],
+        ['#metodologia h2', 'Metodología: El jugador en el centro del juego', 'Methodology: The player at the center of the game'],
+        ['#formacion h2', 'Datos Académicos & Certificaciones', 'Academic Background & Certifications'],
+        ['#proyecto-tecnologico h2', 'RPE App — Control de Cargas en Fútbol', 'RPE App — Workload Monitoring in Football'],
+        ['#proyecto-tecnologico a[href="https://therpeapp.com/"] span', 'Web Oficial', 'Official Website'],
+        ['#contacto h2', '¿Interesado en incorporar a Unai a tu cuerpo técnico o proyecto?', 'Interested in adding Unai to your coaching staff or project?'],
+        ['#contacto h3', 'Enviar Mensaje Directo', 'Send Direct Message'],
+        ['label[for="name"]', 'Nombre o Club *', 'Name or Club *'],
+        ['label[for="email"]', 'Email de Contacto *', 'Contact Email *'],
+        ['label[for="phone"]', 'Teléfono (opcional)', 'Phone (optional)'],
+        ['label[for="subject"]', 'Motivo / Categoría', 'Subject / Category'],
+        ['label[for="message"]', 'Mensaje *', 'Message *'],
         ['#submit-text', 'Enviar Mensaje', 'Send Message']
       ];
+
+      function setLeafText(el, text) {
+        for (const node of el.childNodes) {
+          if (node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0) {
+            node.textContent = text;
+            return;
+          }
+        }
+        if (el.children.length === 0) el.textContent = text;
+      }
 
       function applyLang(lang) {
         document.documentElement.lang = lang;
         localStorage.setItem('unai_lang', lang);
         toggle.textContent = lang === 'en' ? 'EN | ES' : 'ES | EN';
-        pairs.forEach(([selector, esText, enText]) => {
+        textPairs.forEach(([selector, esText, enText]) => {
           document.querySelectorAll(selector).forEach((el) => {
-            if (el.children.length === 0) {
-              el.textContent = lang === 'en' ? enText : esText;
-            }
+            setLeafText(el, lang === 'en' ? enText : esText);
           });
         });
       }
