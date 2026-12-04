@@ -1425,6 +1425,11 @@
             el.setAttribute('placeholder', lang === 'en' ? placeholderDict[esPh] : esPh);
           }
         });
+
+        document.querySelectorAll('a[href$="cv-unai-cerezo.pdf"], a[href$="cv-unai-cerezo-en.pdf"]').forEach((link) => {
+          link.setAttribute('href', lang === 'en' ? 'assets/cv-unai-cerezo-en.pdf' : 'assets/cv-unai-cerezo.pdf');
+          link.setAttribute('download', lang === 'en' ? 'CV-Unai-Cerezo-EN.pdf' : 'CV-Unai-Cerezo.pdf');
+        });
       }
 
       const saved = localStorage.getItem('unai_lang') || 'es';
