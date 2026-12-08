@@ -759,7 +759,7 @@
           <!-- SVG Pitch -->
           <div class="lg:col-span-7">
             <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800/90 p-2 sm:p-3">
-              <svg id="tactical-pitch" viewBox="0 0 600 380" class="w-full h-auto block" role="img" aria-label="Pizarra táctica de fútbol">
+              <svg id="tactical-pitch" viewBox="0 0 600 380" class="w-full h-auto block select-none" style="touch-action: none;" role="img" aria-label="Pizarra táctica de fútbol">
                 <rect x="10" y="10" width="580" height="360" rx="12" fill="#070d18" stroke="#1e293b" stroke-width="2"/>
                 <line x1="300" y1="10" x2="300" y2="370" stroke="#1e293b" stroke-width="2"/>
                 <circle cx="300" cy="190" r="48" fill="none" stroke="#1e293b" stroke-width="2"/>
@@ -770,36 +770,34 @@
                 <rect x="558" y="140" width="32" height="100" fill="none" stroke="#1e293b" stroke-width="2"/>
 
                 <g id="pitch-players" font-family="Inter, sans-serif" font-size="10" font-weight="700" text-anchor="middle" dominant-baseline="central">
-                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(45, 190)"><circle r="14" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/><text fill="#e2e8f0">GK</text></g>
-                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(150, 65)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">LB</text></g>
-                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(135, 145)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">CB</text></g>
-                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(135, 235)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">CB</text></g>
-                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(150, 315)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">RB</text></g>
-                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(260, 190)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">CDM</text></g>
-                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(330, 115)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">CM</text></g>
-                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(330, 265)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">CM</text></g>
-                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(445, 75)"><circle r="14" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/><text fill="#ffffff">LW</text></g>
-                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(485, 190)"><circle r="14" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/><text fill="#ffffff">ST</text></g>
-                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(445, 305)"><circle r="14" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/><text fill="#ffffff">RW</text></g>
+                  <g class="pitch-player cursor-grab active:cursor-grabbing" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(45, 190)"><circle r="14" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/><text fill="#e2e8f0" pointer-events="none">GK</text></g>
+                  <g class="pitch-player cursor-grab active:cursor-grabbing" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(150, 65)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff" pointer-events="none">LB</text></g>
+                  <g class="pitch-player cursor-grab active:cursor-grabbing" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(135, 145)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff" pointer-events="none">CB</text></g>
+                  <g class="pitch-player cursor-grab active:cursor-grabbing" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(135, 235)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff" pointer-events="none">CB</text></g>
+                  <g class="pitch-player cursor-grab active:cursor-grabbing" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(150, 315)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff" pointer-events="none">RB</text></g>
+                  <g class="pitch-player cursor-grab active:cursor-grabbing" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(260, 190)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff" pointer-events="none">CDM</text></g>
+                  <g class="pitch-player cursor-grab active:cursor-grabbing" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(330, 115)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff" pointer-events="none">CM</text></g>
+                  <g class="pitch-player cursor-grab active:cursor-grabbing" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(330, 265)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff" pointer-events="none">CM</text></g>
+                  <g class="pitch-player cursor-grab active:cursor-grabbing" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(445, 75)"><circle r="14" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/><text fill="#ffffff" pointer-events="none">LW</text></g>
+                  <g class="pitch-player cursor-grab active:cursor-grabbing" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(485, 190)"><circle r="14" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/><text fill="#ffffff" pointer-events="none">ST</text></g>
+                  <g class="pitch-player cursor-grab active:cursor-grabbing" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(445, 305)"><circle r="14" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/><text fill="#ffffff" pointer-events="none">RW</text></g>
+                  <g id="pitch-ball" class="pitch-player cursor-grab active:cursor-grabbing" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(300, 190)"><circle r="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle r="2.5" fill="#0f172a" pointer-events="none"/></g>
                 </g>
               </svg>
             </div>
+            <p class="text-[11px] text-slate-400 mt-2 text-center" data-i18n="Arrastra cualquier jugador o el balón para crear tu propia formación.">Arrastra cualquier jugador o el balón para crear tu propia formación.</p>
           </div>
 
-          <!-- Tactical Phases & Notes -->
+          <!-- Custom Tactical Notes & Saved Ideas -->
           <div class="lg:col-span-5 space-y-3">
-            <div class="flex flex-wrap gap-2">
-              <button type="button" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600/20 text-blue-300 border border-blue-500/40 transition-all" data-phase="buildup" data-i18n="Salida de Balón">Salida de Balón</button>
-              <button type="button" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition-all" data-phase="press" data-i18n="Presión Tras Pérdida">Presión Tras Pérdida</button>
-              <button type="button" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition-all" data-phase="final" data-i18n="Último Tercio">Último Tercio</button>
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wider text-blue-400" data-i18n="Tu Idea Táctica">Tu Idea Táctica</div>
+              <input id="tactical-idea-title" type="text" placeholder="Ej: Presión alta 1-4-3-3" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
+              <textarea id="tactical-idea-notes" rows="3" placeholder="Escribe aquí tus consignas, movimientos o variantes..." class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500 resize-none"></textarea>
+              <button id="save-tactical-idea" type="button" class="w-full py-2 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition-colors" data-i18n="Guardar Idea en Pizarra">Guardar Idea en Pizarra</button>
             </div>
 
-            <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
-              <div id="tactical-phase-title" class="text-sm font-bold text-white">1-4-3-3 · Salida de Balón</div>
-              <p id="tactical-phase-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Superioridad 3+1 en base con el pivote ofreciendo línea de pase interior y laterales dando amplitud para atraer la presión rival.
-              </p>
-            </div>
+            <div id="saved-ideas-list" class="flex flex-wrap gap-2"></div>
           </div>
         </div>
       </div>
@@ -1257,6 +1255,9 @@
         'Salida de Balón': 'Build-up',
         'Presión Tras Pérdida': 'Counter-Press',
         'Último Tercio': 'Final Third',
+        'Arrastra cualquier jugador o el balón para crear tu propia formación.': 'Drag any player or the ball to create your own formation.',
+        'Tu Idea Táctica': 'Your Tactical Idea',
+        'Guardar Idea en Pizarra': 'Save Idea to Board',
 
         // Key Metrics
         'Años de experiencia combinada': 'Years of combined experience',
@@ -1581,105 +1582,142 @@
         });
       }
 
-      // Interactive Tactical Pitch Visualizer
+      // Interactive Tactical Pitch Visualizer (Drag & Drop + Custom Ideas)
       const formations = {
         '433': [
           [45, 190, 'GK'], [150, 65, 'LB'], [135, 145, 'CB'], [135, 235, 'CB'], [150, 315, 'RB'],
           [260, 190, 'CDM'], [330, 115, 'CM'], [330, 265, 'CM'],
-          [445, 75, 'LW'], [485, 190, 'ST'], [445, 305, 'RW']
+          [445, 75, 'LW'], [485, 190, 'ST'], [445, 305, 'RW'], [300, 190, '']
         ],
         '4231': [
           [45, 190, 'GK'], [150, 65, 'LB'], [135, 145, 'CB'], [135, 235, 'CB'], [150, 315, 'RB'],
           [255, 140, 'CDM'], [255, 240, 'CDM'],
-          [375, 75, 'LAM'], [365, 190, 'CAM'], [375, 305, 'RAM'], [490, 190, 'ST']
+          [375, 75, 'LAM'], [365, 190, 'CAM'], [375, 305, 'RAM'], [490, 190, 'ST'], [300, 190, '']
         ]
       };
 
-      const phaseNotes = {
-        es: {
-          '433': {
-            buildup: ['1-4-3-3 · Salida de Balón', 'Superioridad 3+1 en base con el pivote ofreciendo línea de pase interior y laterales dando amplitud para atraer la presión rival.'],
-            press: ['1-4-3-3 · Presión Tras Pérdida', 'Activación inmediata de los 3 puntas cerrando líneas de pase interiores mientras los interiores saltan sobre el poseedor.'],
-            final: ['1-4-3-3 · Último Tercio', 'Extremos fijando por fuera o atacando intervalos, con llegadas de segunda línea de ambos interiores al área.']
-          },
-          '4231': {
-            buildup: ['1-4-2-3-1 · Salida de Balón', 'Doble pivote escalonado para asegurar salida limpia por dentro o atraer presión y encontrar al mediapunta a la espalda del mediocentro rival.'],
-            press: ['1-4-2-3-1 · Presión Tras Pérdida', 'Bloque compacto con el mediapunta orientando la presión hacia banda y el doble pivote protegiendo el carril central.'],
-            final: ['1-4-2-3-1 · Último Tercio', 'Mediapunta libre entre líneas conectando con bandas y delantero centro, generando superioridades por dentro.']
-          }
-        },
-        en: {
-          '433': {
-            buildup: ['1-4-3-3 · Build-up', '3+1 numerical superiority at the back with the holding midfielder offering an inside passing lane and full-backs providing width.'],
-            press: ['1-4-3-3 · Counter-Press', 'Immediate trigger from the front three closing central lanes while central midfielders jump onto the ball carrier.'],
-            final: ['1-4-3-3 · Final Third', 'Wingers stretching the pitch or attacking half-spaces, supported by late runs into the box from both central midfielders.']
-          },
-          '4231': {
-            buildup: ['1-4-2-3-1 · Build-up', 'Staggered double pivot to secure clean central progression or find the #10 between the opponent’s midfield and defensive lines.'],
-            press: ['1-4-2-3-1 · Counter-Press', 'Compact mid-to-high block with the #10 angling the press wide while the double pivot shields the central corridor.'],
-            final: ['1-4-2-3-1 · Final Third', 'Free-roaming #10 linking wide players and striker to create central overloads and quick combinations.']
-          }
-        }
+      const pitchSvg = document.getElementById('tactical-pitch');
+      const playerNodes = Array.from(document.querySelectorAll('#pitch-players .pitch-player'));
+      const formationBtns = document.querySelectorAll('.formation-btn');
+      const ideaTitleInput = document.getElementById('tactical-idea-title');
+      const ideaNotesInput = document.getElementById('tactical-idea-notes');
+      const saveIdeaBtn = document.getElementById('save-tactical-idea');
+      const savedIdeasList = document.getElementById('saved-ideas-list');
+
+      const getCoords = (node) => {
+        const match = /translate\(([^,]+),\s*([^)]+)\)/.exec(node.getAttribute('transform') || '');
+        return match ? [parseFloat(match[1]), parseFloat(match[2])] : [300, 190];
       };
 
-      let activeFormation = '433';
-      let activePhase = 'buildup';
-      const playerNodes = document.querySelectorAll('#pitch-players .pitch-player');
-      const formationBtns = document.querySelectorAll('.formation-btn');
-      const phaseBtns = document.querySelectorAll('.phase-btn');
-      const phaseTitle = document.getElementById('tactical-phase-title');
-      const phaseDesc = document.getElementById('tactical-phase-desc');
-
-      const updatePitch = () => {
-        const coords = formations[activeFormation];
+      const applyFormation = (key) => {
+        const coords = formations[key];
+        if (!coords) return;
         playerNodes.forEach((node, idx) => {
           if (coords[idx]) {
+            node.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
             node.setAttribute('transform', `translate(${coords[idx][0]}, ${coords[idx][1]})`);
             const textEl = node.querySelector('text');
-            if (textEl) textEl.textContent = coords[idx][2];
+            if (textEl && coords[idx][2]) textEl.textContent = coords[idx][2];
           }
         });
-        const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
-        const note = phaseNotes[lang][activeFormation][activePhase];
-        if (phaseTitle && phaseDesc && note) {
-          phaseTitle.textContent = note[0];
-          phaseDesc.textContent = note[1];
-        }
       };
 
       formationBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          activeFormation = btn.dataset.formation;
           formationBtns.forEach((b) => {
             const isActive = b === btn;
             b.classList.toggle('bg-blue-600', isActive);
             b.classList.toggle('text-white', isActive);
             b.classList.toggle('text-slate-400', !isActive);
           });
-          updatePitch();
+          applyFormation(btn.dataset.formation);
         });
       });
 
-      phaseBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activePhase = btn.dataset.phase;
-          phaseBtns.forEach((b) => {
-            const isActive = b === btn;
-            b.classList.toggle('bg-blue-600/20', isActive);
-            b.classList.toggle('text-blue-300', isActive);
-            b.classList.toggle('border-blue-500/40', isActive);
-            b.classList.toggle('bg-slate-900', !isActive);
-            b.classList.toggle('text-slate-400', !isActive);
-            b.classList.toggle('border-slate-800', !isActive);
+      // Drag & Drop with Pointer Events (Mouse + Touch)
+      if (pitchSvg) {
+        let draggingNode = null;
+
+        const toSvgCoords = (evt) => {
+          const rect = pitchSvg.getBoundingClientRect();
+          const x = Math.max(24, Math.min(576, ((evt.clientX - rect.left) / rect.width) * 600));
+          const y = Math.max(24, Math.min(356, ((evt.clientY - rect.top) / rect.height) * 380));
+          return [Math.round(x), Math.round(y)];
+        };
+
+        playerNodes.forEach((node) => {
+          node.addEventListener('pointerdown', (e) => {
+            draggingNode = node;
+            node.style.transition = 'none';
+            node.setPointerCapture(e.pointerId);
           });
-          updatePitch();
-        });
-      });
 
-      const langToggleBtn = document.getElementById('lang-toggle');
-      if (langToggleBtn) {
-        langToggleBtn.addEventListener('click', () => setTimeout(updatePitch, 0));
+          node.addEventListener('pointermove', (e) => {
+            if (draggingNode !== node) return;
+            const [x, y] = toSvgCoords(e);
+            node.setAttribute('transform', `translate(${x}, ${y})`);
+          });
+
+          const endDrag = () => {
+            if (draggingNode === node) {
+              draggingNode = null;
+            }
+          };
+          node.addEventListener('pointerup', endDrag);
+          node.addEventListener('pointercancel', endDrag);
+        });
       }
+
+      // Save & Load Custom Tactical Ideas in localStorage
+      const renderSavedIdeas = () => {
+        if (!savedIdeasList) return;
+        const ideas = JSON.parse(localStorage.getItem('unai_tactical_ideas') || '[]');
+        savedIdeasList.innerHTML = '';
+        ideas.forEach((idea, index) => {
+          const chip = document.createElement('div');
+          chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200';
+          const loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.className = 'hover:text-blue-400 font-medium';
+          loadBtn.textContent = idea.title;
+          loadBtn.addEventListener('click', () => {
+            if (ideaTitleInput) ideaTitleInput.value = idea.title;
+            if (ideaNotesInput) ideaNotesInput.value = idea.notes;
+            idea.positions.forEach((pos, idx) => {
+              if (playerNodes[idx]) {
+                playerNodes[idx].style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+                playerNodes[idx].setAttribute('transform', `translate(${pos[0]}, ${pos[1]})`);
+              }
+            });
+          });
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'text-slate-500 hover:text-red-400 ml-1';
+          delBtn.textContent = '×';
+          delBtn.addEventListener('click', () => {
+            ideas.splice(index, 1);
+            localStorage.setItem('unai_tactical_ideas', JSON.stringify(ideas));
+            renderSavedIdeas();
+          });
+          chip.appendChild(loadBtn);
+          chip.appendChild(delBtn);
+          savedIdeasList.appendChild(chip);
+        });
+      };
+
+      if (saveIdeaBtn) {
+        saveIdeaBtn.addEventListener('click', () => {
+          const title = (ideaTitleInput?.value || '').trim() || 'Idea Táctica';
+          const notes = (ideaNotesInput?.value || '').trim();
+          const positions = playerNodes.map(getCoords);
+          const ideas = JSON.parse(localStorage.getItem('unai_tactical_ideas') || '[]');
+          ideas.push({ title, notes, positions });
+          localStorage.setItem('unai_tactical_ideas', JSON.stringify(ideas));
+          renderSavedIdeas();
+        });
+      }
+
+      renderSavedIdeas();
     })();
   </script>
 </body>
