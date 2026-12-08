@@ -1089,6 +1089,11 @@
     </div>
   </footer>
 
+  <!-- Back to Top Button -->
+  <button id="back-to-top" type="button" aria-label="Volver arriba" class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 shadow-lg backdrop-blur-md transition-all duration-300 opacity-0 pointer-events-none translate-y-3">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
   <!-- Main JavaScript File -->
   <script src="assets/js/main.js"></script>
 
@@ -1492,6 +1497,21 @@
         );
 
         revealTargets.forEach((el) => revealObserver.observe(el));
+      }
+
+      // Back to Top Button
+      const backToTopBtn = document.getElementById('back-to-top');
+      if (backToTopBtn) {
+        const toggleBackToTop = () => {
+          const show = window.scrollY > 400;
+          backToTopBtn.classList.toggle('opacity-0', !show);
+          backToTopBtn.classList.toggle('pointer-events-none', !show);
+          backToTopBtn.classList.toggle('translate-y-3', !show);
+        };
+        window.addEventListener('scroll', toggleBackToTop, { passive: true });
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
       }
     })();
   </script>
