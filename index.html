@@ -742,6 +742,31 @@
 
       </div>
 
+      <!-- Value Proposition: What I Bring to Your Club -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-panel rounded-2xl p-6 border border-slate-800/80">
+          <div class="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-2" data-i18n="En el Campo">En el Campo</div>
+          <h4 class="font-display font-bold text-lg text-white mb-2" data-i18n="Metodología Estructurada">Metodología Estructurada</h4>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="Sesiones con objetivos tácticos claros, tareas integradas y progresiones adaptadas a la etapa del jugador.">
+            Sesiones con objetivos tácticos claros, tareas integradas y progresiones adaptadas a la etapa del jugador.
+          </p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6 border border-slate-800/80">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-2" data-i18n="Ciencia & Datos (CAFYD)">Ciencia & Datos (CAFYD)</div>
+          <h4 class="font-display font-bold text-lg text-white mb-2" data-i18n="Control de Carga y Prevención">Control de Carga y Prevención</h4>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="Base universitaria en CAFYD y uso de herramientas propias (RPE App) para monitorizar esfuerzo y prevenir lesiones.">
+            Base universitaria en CAFYD y uso de herramientas propias (RPE App) para monitorizar esfuerzo y prevenir lesiones.
+          </p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6 border border-slate-800/80">
+          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2" data-i18n="Versatilidad">Versatilidad</div>
+          <h4 class="font-display font-bold text-lg text-white mb-2" data-i18n="Fútbol Base y Competición">Fútbol Base y Competición</h4>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="Experiencia desde Chupetín hasta Cadete y Senior inclusivo, con licencia UEFA C y Nivel 1 de Fútbol Sala.">
+            Experiencia desde Chupetín hasta Cadete y Senior inclusivo, con licencia UEFA C y Nivel 1 de Fútbol Sala.
+          </p>
+        </div>
+      </div>
+
       <!-- Interactive Tactical Pitch Visualizer -->
       <div class="mt-10 glass-panel rounded-2xl p-6 sm:p-8 border border-slate-800/80">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
@@ -1270,6 +1295,15 @@
         'Arrastra cualquier jugador o el balón para crear tu propia formación.': 'Drag any player or the ball to create your own formation.',
         'Tu Idea Táctica': 'Your Tactical Idea',
         'Guardar Idea en Pizarra': 'Save Idea to Board',
+        'En el Campo': 'On the Pitch',
+        'Metodología Estructurada': 'Structured Methodology',
+        'Sesiones con objetivos tácticos claros, tareas integradas y progresiones adaptadas a la etapa del jugador.': 'Sessions with clear tactical objectives, integrated drills, and progressions tailored to each player stage.',
+        'Ciencia & Datos (CAFYD)': 'Science & Data (CAFYD)',
+        'Control de Carga y Prevención': 'Load Monitoring & Prevention',
+        'Base universitaria en CAFYD y uso de herramientas propias (RPE App) para monitorizar esfuerzo y prevenir lesiones.': 'Sports Science university background and custom tools (RPE App) to monitor training load and prevent injuries.',
+        'Versatilidad': 'Versatility',
+        'Fútbol Base y Competición': 'Youth & Competitive Football',
+        'Experiencia desde Chupetín hasta Cadete y Senior inclusivo, con licencia UEFA C y Nivel 1 de Fútbol Sala.': 'Experience from U6 to U16 and inclusive Senior football, holding UEFA C and Level 1 Futsal licenses.',
 
         // Key Metrics
         'Años de experiencia combinada': 'Years of combined experience',
@@ -1737,6 +1771,29 @@
           node.addEventListener('pointerup', endDrag);
           node.addEventListener('pointercancel', endDrag);
         });
+      }
+
+      // Preload default tactical ideas if none saved yet
+      const defaultIdeas = [
+        {
+          title: 'Salida 3+1 (1-4-3-3)',
+          notes: 'Pivote ofrece línea de pase interior mientras laterales dan amplitud para atraer y superar la primera línea de presión.',
+          positions: [[45,190],[170,55],[135,145],[135,235],[170,325],[245,190],[330,115],[330,265],[445,75],[485,190],[445,305],[245,190]]
+        },
+        {
+          title: 'Presión Tras Pérdida',
+          notes: 'Los 3 puntas cierran pase interior y los interiores saltan agresivos sobre el poseedor para recuperar en campo rival.',
+          positions: [[65,190],[210,75],[195,150],[195,230],[210,305],[295,190],[380,125],[380,255],[465,105],[500,190],[465,275],[430,170]]
+        },
+        {
+          title: 'Bloque Medio 1-4-2-3-1',
+          notes: 'Doble pivote protegiendo el carril central y mediapunta orientando la salida rival hacia banda para activar el robo.',
+          positions: [[45,190],[150,70],[135,150],[135,230],[150,310],[255,145],[255,235],[360,85],[375,190],[360,295],[475,190],[330,190]]
+        }
+      ];
+
+      if (!localStorage.getItem('unai_tactical_ideas')) {
+        localStorage.setItem('unai_tactical_ideas', JSON.stringify(defaultIdeas));
       }
 
       // Save & Load Custom Tactical Ideas in localStorage
