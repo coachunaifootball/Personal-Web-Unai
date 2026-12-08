@@ -742,6 +742,68 @@
 
       </div>
 
+      <!-- Interactive Tactical Pitch Visualizer -->
+      <div class="mt-10 glass-panel rounded-2xl p-6 sm:p-8 border border-slate-800/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-400" data-i18n="Pizarra Táctica Interactiva">Pizarra Táctica Interactiva</span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1" data-i18n="Sistemas y Principios de Juego">Sistemas y Principios de Juego</h3>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-900/90 p-1 rounded-xl border border-slate-800 self-start sm:self-auto">
+            <button type="button" class="formation-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition-all" data-formation="433">1-4-3-3</button>
+            <button type="button" class="formation-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all" data-formation="4231">1-4-2-3-1</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- SVG Pitch -->
+          <div class="lg:col-span-7">
+            <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800/90 p-2 sm:p-3">
+              <svg id="tactical-pitch" viewBox="0 0 600 380" class="w-full h-auto block" role="img" aria-label="Pizarra táctica de fútbol">
+                <rect x="10" y="10" width="580" height="360" rx="12" fill="#070d18" stroke="#1e293b" stroke-width="2"/>
+                <line x1="300" y1="10" x2="300" y2="370" stroke="#1e293b" stroke-width="2"/>
+                <circle cx="300" cy="190" r="48" fill="none" stroke="#1e293b" stroke-width="2"/>
+                <circle cx="300" cy="190" r="3" fill="#334155"/>
+                <rect x="10" y="95" width="84" height="190" fill="none" stroke="#1e293b" stroke-width="2"/>
+                <rect x="10" y="140" width="32" height="100" fill="none" stroke="#1e293b" stroke-width="2"/>
+                <rect x="506" y="95" width="84" height="190" fill="none" stroke="#1e293b" stroke-width="2"/>
+                <rect x="558" y="140" width="32" height="100" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+                <g id="pitch-players" font-family="Inter, sans-serif" font-size="10" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(45, 190)"><circle r="14" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/><text fill="#e2e8f0">GK</text></g>
+                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(150, 65)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">LB</text></g>
+                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(135, 145)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">CB</text></g>
+                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(135, 235)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">CB</text></g>
+                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(150, 315)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">RB</text></g>
+                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(260, 190)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">CDM</text></g>
+                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(330, 115)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">CM</text></g>
+                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(330, 265)"><circle r="14" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text fill="#ffffff">CM</text></g>
+                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(445, 75)"><circle r="14" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/><text fill="#ffffff">LW</text></g>
+                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(485, 190)"><circle r="14" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/><text fill="#ffffff">ST</text></g>
+                  <g class="pitch-player" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(445, 305)"><circle r="14" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/><text fill="#ffffff">RW</text></g>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Tactical Phases & Notes -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600/20 text-blue-300 border border-blue-500/40 transition-all" data-phase="buildup" data-i18n="Salida de Balón">Salida de Balón</button>
+              <button type="button" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition-all" data-phase="press" data-i18n="Presión Tras Pérdida">Presión Tras Pérdida</button>
+              <button type="button" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition-all" data-phase="final" data-i18n="Último Tercio">Último Tercio</button>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+              <div id="tactical-phase-title" class="text-sm font-bold text-white">1-4-3-3 · Salida de Balón</div>
+              <p id="tactical-phase-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Superioridad 3+1 en base con el pivote ofreciendo línea de pase interior y laterales dando amplitud para atraer la presión rival.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -1190,6 +1252,11 @@
         'ES Nativo / EN Alto': 'Native ES / Fluent EN',
         'Copiar': 'Copy',
         'Abrir': 'Open',
+        'Pizarra Táctica Interactiva': 'Interactive Tactical Board',
+        'Sistemas y Principios de Juego': 'Formations & Game Principles',
+        'Salida de Balón': 'Build-up',
+        'Presión Tras Pérdida': 'Counter-Press',
+        'Último Tercio': 'Final Third',
 
         // Key Metrics
         'Años de experiencia combinada': 'Years of combined experience',
@@ -1512,6 +1579,106 @@
         backToTopBtn.addEventListener('click', () => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+      }
+
+      // Interactive Tactical Pitch Visualizer
+      const formations = {
+        '433': [
+          [45, 190, 'GK'], [150, 65, 'LB'], [135, 145, 'CB'], [135, 235, 'CB'], [150, 315, 'RB'],
+          [260, 190, 'CDM'], [330, 115, 'CM'], [330, 265, 'CM'],
+          [445, 75, 'LW'], [485, 190, 'ST'], [445, 305, 'RW']
+        ],
+        '4231': [
+          [45, 190, 'GK'], [150, 65, 'LB'], [135, 145, 'CB'], [135, 235, 'CB'], [150, 315, 'RB'],
+          [255, 140, 'CDM'], [255, 240, 'CDM'],
+          [375, 75, 'LAM'], [365, 190, 'CAM'], [375, 305, 'RAM'], [490, 190, 'ST']
+        ]
+      };
+
+      const phaseNotes = {
+        es: {
+          '433': {
+            buildup: ['1-4-3-3 · Salida de Balón', 'Superioridad 3+1 en base con el pivote ofreciendo línea de pase interior y laterales dando amplitud para atraer la presión rival.'],
+            press: ['1-4-3-3 · Presión Tras Pérdida', 'Activación inmediata de los 3 puntas cerrando líneas de pase interiores mientras los interiores saltan sobre el poseedor.'],
+            final: ['1-4-3-3 · Último Tercio', 'Extremos fijando por fuera o atacando intervalos, con llegadas de segunda línea de ambos interiores al área.']
+          },
+          '4231': {
+            buildup: ['1-4-2-3-1 · Salida de Balón', 'Doble pivote escalonado para asegurar salida limpia por dentro o atraer presión y encontrar al mediapunta a la espalda del mediocentro rival.'],
+            press: ['1-4-2-3-1 · Presión Tras Pérdida', 'Bloque compacto con el mediapunta orientando la presión hacia banda y el doble pivote protegiendo el carril central.'],
+            final: ['1-4-2-3-1 · Último Tercio', 'Mediapunta libre entre líneas conectando con bandas y delantero centro, generando superioridades por dentro.']
+          }
+        },
+        en: {
+          '433': {
+            buildup: ['1-4-3-3 · Build-up', '3+1 numerical superiority at the back with the holding midfielder offering an inside passing lane and full-backs providing width.'],
+            press: ['1-4-3-3 · Counter-Press', 'Immediate trigger from the front three closing central lanes while central midfielders jump onto the ball carrier.'],
+            final: ['1-4-3-3 · Final Third', 'Wingers stretching the pitch or attacking half-spaces, supported by late runs into the box from both central midfielders.']
+          },
+          '4231': {
+            buildup: ['1-4-2-3-1 · Build-up', 'Staggered double pivot to secure clean central progression or find the #10 between the opponent’s midfield and defensive lines.'],
+            press: ['1-4-2-3-1 · Counter-Press', 'Compact mid-to-high block with the #10 angling the press wide while the double pivot shields the central corridor.'],
+            final: ['1-4-2-3-1 · Final Third', 'Free-roaming #10 linking wide players and striker to create central overloads and quick combinations.']
+          }
+        }
+      };
+
+      let activeFormation = '433';
+      let activePhase = 'buildup';
+      const playerNodes = document.querySelectorAll('#pitch-players .pitch-player');
+      const formationBtns = document.querySelectorAll('.formation-btn');
+      const phaseBtns = document.querySelectorAll('.phase-btn');
+      const phaseTitle = document.getElementById('tactical-phase-title');
+      const phaseDesc = document.getElementById('tactical-phase-desc');
+
+      const updatePitch = () => {
+        const coords = formations[activeFormation];
+        playerNodes.forEach((node, idx) => {
+          if (coords[idx]) {
+            node.setAttribute('transform', `translate(${coords[idx][0]}, ${coords[idx][1]})`);
+            const textEl = node.querySelector('text');
+            if (textEl) textEl.textContent = coords[idx][2];
+          }
+        });
+        const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+        const note = phaseNotes[lang][activeFormation][activePhase];
+        if (phaseTitle && phaseDesc && note) {
+          phaseTitle.textContent = note[0];
+          phaseDesc.textContent = note[1];
+        }
+      };
+
+      formationBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFormation = btn.dataset.formation;
+          formationBtns.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle('bg-blue-600', isActive);
+            b.classList.toggle('text-white', isActive);
+            b.classList.toggle('text-slate-400', !isActive);
+          });
+          updatePitch();
+        });
+      });
+
+      phaseBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePhase = btn.dataset.phase;
+          phaseBtns.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle('bg-blue-600/20', isActive);
+            b.classList.toggle('text-blue-300', isActive);
+            b.classList.toggle('border-blue-500/40', isActive);
+            b.classList.toggle('bg-slate-900', !isActive);
+            b.classList.toggle('text-slate-400', !isActive);
+            b.classList.toggle('border-slate-800', !isActive);
+          });
+          updatePitch();
+        });
+      });
+
+      const langToggleBtn = document.getElementById('lang-toggle');
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', () => setTimeout(updatePitch, 0));
       }
     })();
   </script>
