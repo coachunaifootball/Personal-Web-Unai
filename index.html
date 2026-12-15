@@ -58,6 +58,34 @@
     .border-blue-500\/40, .focus\:border-blue-500:focus { border-color: rgba(255, 0, 0, 0.5) !important; }
     .bg-blue-600\/20, .bg-blue-600\/10 { background-color: rgba(255, 0, 0, 0.14) !important; }
     .shadow-blue-600\/30 { --tw-shadow-color: rgba(255, 0, 0, 0.3) !important; }
+
+    /* Light Mode Overrides */
+    html.light-mode, html.light-mode body { background-color: #f8fafc !important; color: #0f172a !important; }
+    html.light-mode .bg-slate-950,
+    html.light-mode .bg-slate-950\/70,
+    html.light-mode .bg-slate-950\/60,
+    html.light-mode .bg-slate-950\/95 { background-color: #f8fafc !important; }
+    html.light-mode header { background-color: rgba(255, 255, 255, 0.9) !important; border-color: #e2e8f0 !important; }
+    html.light-mode .glass-panel,
+    html.light-mode .bg-slate-900,
+    html.light-mode .bg-slate-900\/90,
+    html.light-mode .bg-slate-900\/80,
+    html.light-mode .bg-slate-900\/70,
+    html.light-mode .bg-slate-800\/80,
+    html.light-mode .bg-slate-800 { background-color: #ffffff !important; border-color: #e2e8f0 !important; }
+    html.light-mode .text-white { color: #0f172a !important; }
+    html.light-mode .text-slate-200,
+    html.light-mode .text-slate-300 { color: #334155 !important; }
+    html.light-mode .text-slate-400,
+    html.light-mode .text-slate-500 { color: #64748b !important; }
+    html.light-mode .border-slate-800,
+    html.light-mode .border-slate-800\/80,
+    html.light-mode .border-slate-900,
+    html.light-mode .border-slate-700 { border-color: #e2e8f0 !important; }
+    html.light-mode .bg-blue-600,
+    html.light-mode .bg-blue-600 .text-white,
+    html.light-mode a.bg-blue-600 { color: #ffffff !important; }
+    html.light-mode footer { background-color: #f1f5f9 !important; }
   </style>
 
   <!-- Pure Black / Carbon Dark Mode Palette -->
@@ -172,6 +200,10 @@
 
       <!-- Action Buttons -->
       <div class="hidden md:flex items-center gap-3">
+        <button id="theme-toggle" type="button" aria-label="Cambiar tema" class="p-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 hover:border-slate-500 transition-all" title="Dark / Light Mode">
+          <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 hidden" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
         <button id="lang-toggle" type="button" aria-label="Cambiar idioma" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 hover:border-slate-500 transition-all">
           ES | EN
         </button>
@@ -1580,6 +1612,30 @@
 
       const initialHash = window.location.hash.slice(1);
       setActiveView(validViews.includes(initialHash) ? initialHash : 'inicio', false);
+
+      // Dark / Light Mode Toggle (Dark mode default)
+      const themeToggle = document.getElementById('theme-toggle');
+      const sunIcon = document.getElementById('theme-icon-sun');
+      const moonIcon = document.getElementById('theme-icon-moon');
+
+      const applyTheme = (mode) => {
+        const isLight = mode === 'light';
+        document.documentElement.classList.toggle('light-mode', isLight);
+        if (sunIcon && moonIcon) {
+          sunIcon.classList.toggle('hidden', !isLight);
+          moonIcon.classList.toggle('hidden', isLight);
+        }
+        localStorage.setItem('unai_theme', mode);
+      };
+
+      applyTheme(localStorage.getItem('unai_theme') || 'dark');
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const next = document.documentElement.classList.contains('light-mode') ? 'dark' : 'light';
+          applyTheme(next);
+        });
+      }
 
       // Subtle Scroll-Reveal for cards & panels
       const revealTargets = document.querySelectorAll('.glass-panel, .experience-card');
