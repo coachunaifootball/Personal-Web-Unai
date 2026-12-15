@@ -1560,33 +1560,60 @@
       });
     })();
 
-    // Scrollspy (Active Navigation Highlight) & Subtle Scroll-Reveal Animations
+    // Tabbed View Navigation (each section has its own dedicated space) & Scroll-Reveal
     (function () {
       const navLinks = document.querySelectorAll('header nav a[href^="#"]');
-      const sections = document.querySelectorAll('section[id]');
+      const allSections = Array.from(document.querySelectorAll('main section, body > section'));
+      const validViews = ['inicio', 'sobre-mi', 'trayectoria', 'metodologia', 'formacion', 'contacto'];
 
-      if (sections.length && navLinks.length) {
-        const setActiveLink = (id) => {
-          navLinks.forEach((link) => {
-            const isMatch = link.getAttribute('href') === '#' + id;
-            link.classList.toggle('text-blue-400', isMatch);
-            link.classList.toggle('font-semibold', isMatch);
-          });
-        };
+      const getViewForSection = (sec) => {
+        if (sec.id && validViews.includes(sec.id)) return sec.id;
+        if (sec.id === 'proyecto-tecnologico') return 'formacion';
+        return 'inicio'; // Key Metrics bar belongs to inicio
+      };
 
-        const spyObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                setActiveLink(entry.target.id);
-              }
+      const setActiveView = (viewId, updateHash = true) => {
+        const target = validViews.includes(viewId) ? viewId : 'inicio';
+
+        allSections.forEach((sec) => {
+          const isVisible = getViewForSection(sec) === target;
+          sec.classList.toggle('hidden', !isVisible);
+          if (isVisible) {
+            sec.querySelectorAll('.glass-panel, .experience-card').forEach((el) => {
+              el.style.opacity = '1';
+              el.style.transform = 'translateY(0)';
             });
-          },
-          { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
-        );
+          }
+        });
 
-        sections.forEach((sec) => spyObserver.observe(sec));
-      }
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('href') === '#' + target;
+          link.classList.toggle('text-blue-400', isMatch);
+          link.classList.toggle('font-semibold', isMatch);
+        });
+
+        if (updateHash) {
+          history.replaceState(null, '', '#' + target);
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      };
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const id = anchor.getAttribute('href').slice(1);
+          if (validViews.includes(id)) {
+            e.preventDefault();
+            setActiveView(id);
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+              mobileMenu.classList.add('hidden');
+            }
+          }
+        });
+      });
+
+      const initialHash = window.location.hash.slice(1);
+      setActiveView(validViews.includes(initialHash) ? initialHash : 'inicio', false);
 
       // Subtle Scroll-Reveal for cards & panels
       const revealTargets = document.querySelectorAll('.glass-panel, .experience-card');
