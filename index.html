@@ -221,61 +221,61 @@
   </aside>
 
   <!-- Sticky Glass Navbar -->
-  <header id="main-navbar" class="sticky top-0 z-50 transition-all duration-300 border-b border-white/5 backdrop-blur-md bg-slate-950/70">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+  <header id="main-navbar" class="sticky top-0 z-50 border-b border-white/5 bg-slate-950/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-6 xl:gap-8">
       
       <!-- Logo / Brand -->
-      <a href="#inicio" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl overflow-hidden bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+      <a href="#inicio" class="flex items-center gap-3 group flex-shrink-0">
+        <div class="w-10 h-10 rounded-xl overflow-hidden bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform flex-shrink-0">
           <img src="assets/img/avatar-unai.jpg" alt="Unai Cerezo - Entrenador de Fútbol" class="w-full h-full object-cover" style="object-position: center 20%;">
         </div>
-        <div>
+        <div class="whitespace-nowrap">
           <span class="font-display font-bold text-lg tracking-tight text-white group-hover:text-blue-400 transition-colors">
             UNAI CEREZO
           </span>
-          <span class="block text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+          <span class="block text-[10px] sm:text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
             Entrenador de Fútbol y CAFYD
           </span>
         </div>
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-        <a href="#inicio" class="hover:text-blue-400 transition-colors">Inicio</a>
-        <a href="#sobre-mi" class="hover:text-blue-400 transition-colors">Sobre Mí</a>
-        <a href="#trayectoria" class="hover:text-blue-400 transition-colors">Trayectoria</a>
-        <a href="#metodologia" class="hover:text-blue-400 transition-colors">Metodología</a>
-        <a href="#formacion" class="hover:text-blue-400 transition-colors">Formación</a>
-        <a href="#contacto" class="hover:text-blue-400 transition-colors">Contacto</a>
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-slate-300">
+        <a href="#inicio" class="whitespace-nowrap hover:text-blue-400 transition-colors">Inicio</a>
+        <a href="#sobre-mi" class="whitespace-nowrap hover:text-blue-400 transition-colors">Sobre Mí</a>
+        <a href="#trayectoria" class="whitespace-nowrap hover:text-blue-400 transition-colors">Trayectoria</a>
+        <a href="#metodologia" class="whitespace-nowrap hover:text-blue-400 transition-colors">Metodología</a>
+        <a href="#formacion" class="whitespace-nowrap hover:text-blue-400 transition-colors">Formación</a>
+        <a href="#contacto" class="whitespace-nowrap hover:text-blue-400 transition-colors">Contacto</a>
       </nav>
 
       <!-- Action Buttons -->
-      <div class="hidden md:flex items-center gap-3">
-        <button id="theme-toggle" type="button" aria-label="Cambiar tema" class="p-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 hover:border-slate-500 transition-all" title="Dark / Light Mode">
+      <div class="hidden lg:flex items-center gap-2.5 xl:gap-3 flex-shrink-0 pl-4 xl:pl-6 border-l border-slate-800/80">
+        <button id="theme-toggle" type="button" aria-label="Cambiar tema" class="p-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 hover:border-slate-500 transition-colors flex-shrink-0" title="Dark / Light Mode">
           <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 hidden" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <button id="lang-toggle" type="button" aria-label="Cambiar idioma" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 hover:border-slate-500 transition-all">
+        <button id="lang-toggle" type="button" aria-label="Cambiar idioma" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 hover:border-slate-500 transition-colors whitespace-nowrap flex-shrink-0">
           ES | EN
         </button>
-        <a href="assets/cv-unai-cerezo.pdf" download="CV-Unai-Cerezo.pdf" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 hover:border-slate-500 transition-all shadow-sm">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 text-blue-400" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <a href="assets/cv-unai-cerezo.pdf" download="CV-Unai-Cerezo.pdf" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 hover:border-slate-500 transition-colors shadow-sm whitespace-nowrap flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 text-blue-400 flex-shrink-0" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
           Descargar CV
         </a>
-        <a href="#contacto" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition-all shadow-lg shadow-blue-600/30">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+        <a href="#contacto" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition-colors shadow-lg shadow-blue-600/30 whitespace-nowrap flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
           Contactar
         </a>
       </div>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-slate-800/60 text-slate-300 border border-slate-700">
+      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg bg-slate-800/60 text-slate-300 border border-slate-700">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
       </button>
     </div>
 
     <!-- Mobile Drawer Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-slate-950/95 border-b border-slate-800 px-6 py-6 space-y-4">
+    <div id="mobile-menu" class="hidden lg:hidden bg-slate-950/95 border-b border-slate-800 px-6 py-6 space-y-4">
       <nav class="flex flex-col space-y-3 text-base font-medium">
         <a href="#inicio" class="mobile-link text-slate-200 hover:text-blue-400">Inicio</a>
         <a href="#sobre-mi" class="mobile-link text-slate-200 hover:text-blue-400">Sobre Mí</a>
